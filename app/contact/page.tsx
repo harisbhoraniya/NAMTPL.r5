@@ -23,11 +23,32 @@ const contactInfo = [
   { icon: <RiGlobalLine size={18} />, label: "Website", value: "www.namtpl.in", href: "https://www.namtpl.in" },
 ];
 
+const countryCodes = [
+  { country: "India", code: "+91" },
+  { country: "United States", code: "+1" },
+  { country: "United Kingdom", code: "+44" },
+  { country: "UAE", code: "+971" },
+  { country: "Germany", code: "+49" },
+  { country: "France", code: "+33" },
+  { country: "Italy", code: "+39" },
+  { country: "Spain", code: "+34" },
+  { country: "Japan", code: "+81" },
+  { country: "China", code: "+86" },
+  { country: "South Korea", code: "+82" },
+  { country: "Singapore", code: "+65" },
+  { country: "Australia", code: "+61" },
+  { country: "Canada", code: "+1" },
+  { country: "Brazil", code: "+55" },
+  { country: "Saudi Arabia", code: "+966" },
+  { country: "South Africa", code: "+27" },
+];
+
 export default function ContactPage() {
   const [form, setForm] = useState({
     name: "",
     company: "",
     email: "",
+    countryCode: "+91",
     phone: "",
     message: "",
     category: "",
@@ -80,7 +101,7 @@ export default function ContactPage() {
           from_name: "N Gandhi Advanced Materials Website",
           name: form.name,
           email: form.email,
-          phone: form.phone || "Not provided",
+          phone: form.phone ? `${form.countryCode} ${form.phone}` : "Not provided",
           company: form.company || "Not provided",
           product:
             form.category === "Ceramic Grinding Media" && form.subcategory
@@ -98,6 +119,7 @@ export default function ContactPage() {
           name: "",
           company: "",
           email: "",
+          countryCode: "+91",
           phone: "",
           message: "",
           category: "",
@@ -237,13 +259,43 @@ export default function ContactPage() {
                       <label className="block text-[12px] font-medium text-[#86868b] uppercase tracking-wider mb-1.5">
                         Phone
                       </label>
-                      <input
-                        name="phone"
-                        value={form.phone}
-                        onChange={handleChange}
-                        placeholder="+91 00000 00000"
-                        className="w-full px-4 py-2.5 text-[14px] bg-[#f5f5f7] rounded-xl border border-[#e8e8ed] focus:outline-none focus:border-[#004428] text-[#1d1d1f] placeholder-[#86868b] transition-colors"
-                      />
+                      <div className="flex items-center bg-[#f5f5f7] rounded-xl border border-[#e8e8ed] focus-within:border-[#004428] transition-colors overflow-hidden">
+                        <div className="relative flex items-center border-r border-[#e8e8ed] shrink-0">
+                          <span className="pl-3.5 pr-6 py-2.5 text-[14px] font-medium text-[#1d1d1f] select-none">
+                            {form.countryCode}
+                          </span>
+                          <svg
+                            className="w-3.5 h-3.5 text-[#86868b] absolute right-2 pointer-events-none"
+                            fill="none"
+                            viewBox="0 0 24 24"
+                            stroke="currentColor"
+                            strokeWidth={2}
+                          >
+                            <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
+                          </svg>
+                          <select
+                            name="countryCode"
+                            value={form.countryCode}
+                            onChange={handleChange}
+                            aria-label="Country code"
+                            className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
+                          >
+                            {countryCodes.map((c) => (
+                              <option key={c.country} value={c.code}>
+                                {c.country} ({c.code})
+                              </option>
+                            ))}
+                          </select>
+                        </div>
+                        <input
+                          name="phone"
+                          type="tel"
+                          value={form.phone}
+                          onChange={handleChange}
+                          placeholder="00000 00000"
+                          className="w-full px-3.5 py-2.5 text-[14px] bg-transparent focus:outline-none text-[#1d1d1f] placeholder-[#86868b]"
+                        />
+                      </div>
                     </div>
                   </div>
                   <div className={`grid gap-4 ${form.category === "Ceramic Grinding Media" ? "sm:grid-cols-2" : "grid-cols-1"}`}>
